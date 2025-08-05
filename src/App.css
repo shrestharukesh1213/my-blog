@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@catppuccin/tailwindcss/mocha.css";
 
 @theme {
   --color-primary-1-50: #eff2f5;

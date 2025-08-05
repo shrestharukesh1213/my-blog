@@ -3,7 +3,7 @@ import "./App.css";
 
 function App() {
   return (
-    <div className="bg-white dark:bg-gray-800">
+    <div className="bg-ctp-base">
       <Navbar />
     </div>
   );
