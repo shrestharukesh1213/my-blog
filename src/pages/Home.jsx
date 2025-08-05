@@ -49,28 +49,33 @@ function Home() {
       >
         Posts
       </div>
-      <div>
-        {loading && (
-          <div className="mb-2 text-2xl font-bold font-mono text-ctp-lavender-700">
-            Loading posts...
-          </div>
-        )}
-        {error && <div className="text-red-700">{error}</div>}
+      {loading || error ? (
+        <div className="flex justify-center items-center h-[60vh]">
+          {loading && (
+            <div className="text-3xl font-bold font-mono text-ctp-lavender-700">
+              Loading posts...
+            </div>
+          )}
+          {error && (
+            <div className="text-red-700 font-bold font-mono text-3xl">
+              {error}
+            </div>
+          )}
+        </div>
+      ) : (
         <div className="content grid grid-rows-10 pl-4" id="PostList">
           {data &&
-            data.map((post, idx) => {
-              return (
-                <Post
-                  key={idx}
-                  title={post.title}
-                  content={post.post_content}
-                  date={post.post_date}
-                  name={post.posted_by}
-                />
-              );
-            })}
+            data.map((post, idx) => (
+              <Post
+                key={idx}
+                title={post.title}
+                content={post.post_content}
+                date={post.post_date}
+                name={post.posted_by}
+              />
+            ))}
         </div>
-      </div>
+      )}
     </>
   );
 }
