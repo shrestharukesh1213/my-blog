@@ -5,5 +5,5 @@ A personal blog with a React web app and a Flutter app, both backed by an ASP.NE
 ## Project layout
 
 - `frontend/` — React 19 and Vite web app.
-- `mobile/` — Flutter app for Android, iOS, web, desktop targets.
+- `mobile/` — Flutter app for Android.
 - `backend/` — ASP.NET Core API, ASP.NET Identity cookie authentication, and Entity Framework Core with PostgreSQL.
