@@ -23,7 +23,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("ReactFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5173")
+            .WithOrigins("http://localhost:5173", "https://blog.shrestharukesh1213.com.np")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
