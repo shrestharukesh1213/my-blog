@@ -2,6 +2,8 @@ namespace backend.Controllers
 {
     using backend.Data;
     using backend.Models;
+    using Microsoft.AspNetCore.Authorization;
+    using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
     using Microsoft.EntityFrameworkCore;
 
@@ -25,6 +27,7 @@ namespace backend.Controllers
             return Ok(articles);
         }
 
+        [Authorize(AuthenticationSchemes = "Identity.Application")]
         [HttpPost]
         public async Task<IActionResult> PostArticle(Article article)
         {
@@ -40,6 +43,7 @@ namespace backend.Controllers
 
         }
 
+        [Authorize(AuthenticationSchemes = "Identity.Application")]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutAsync(int id, Article NewArticle)
         {
@@ -51,6 +55,7 @@ namespace backend.Controllers
             return NoContent();
         }
 
+        [Authorize(AuthenticationSchemes = "Identity.Application")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(int id)
         {

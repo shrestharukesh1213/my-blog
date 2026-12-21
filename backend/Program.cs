@@ -25,7 +25,8 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins("http://localhost:5173", "https://blog.shrestharukesh1213.com.np")
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -50,7 +51,25 @@ app.UseCors("ReactFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Registration is disabled: this is a single-user blog, only the
+// already-provisioned owner account can log in.
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.Equals("/auth/register", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    await next(context);
+});
+
 app.MapGroup("/auth").MapIdentityApi<IdentityUser>();
+
+app.MapPost("/auth/logout", async (SignInManager<IdentityUser> signInManager) =>
+{
+    await signInManager.SignOutAsync();
+    return Results.Ok();
+}).RequireAuthorization();
 
 app.MapControllers();
 

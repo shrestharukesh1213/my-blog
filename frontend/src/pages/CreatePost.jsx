@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { addArticle } from "../api/article";
+import { getCurrentUser } from "../api/auth";
 import { getErrorMessage } from "../functions/error_message";
 
 export default function CreatePost() {
@@ -31,11 +32,13 @@ export default function CreatePost() {
     event.preventDefault();
     setSubmitting(true);
     setMessage("");
+    const currentUser = await getCurrentUser().catch(() => null);
+
     const article = {
       title: title.trim(),
       content: content.trim(),
       postDate: new Date().toISOString(),
-      postedBy: localStorage.getItem("userEmail") || "Anonymous",
+      postedBy: currentUser?.email || "Anonymous",
     };
 
     try {

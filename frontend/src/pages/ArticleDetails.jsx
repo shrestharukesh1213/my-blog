@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { deleteArticle, getArticles, updateArticle } from "../api/article";
+import { getCurrentUser } from "../api/auth";
 import { getErrorMessage } from "../functions/error_message";
 
 function formatDate(value) {
@@ -26,6 +27,21 @@ export default function ArticleDetails() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [currentUserEmail, setCurrentUserEmail] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    getCurrentUser()
+      .then((user) => {
+        if (active) setCurrentUserEmail(user?.email ?? null);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -68,7 +84,7 @@ export default function ArticleDetails() {
     setSaving(true);
     setError("");
     try {
-      const updated = await updateArticle(id, title.trim(), content.trim());
+      await updateArticle(id, title.trim(), content.trim());
       window.location.href = `/article/${id}`;
       setEditing(false);
     } catch (requestError) {
@@ -197,7 +213,7 @@ export default function ArticleDetails() {
             </div>
             <hr className="article-divider" />
             <div className="article-content">{currentArticle.content}</div>
-            {localStorage.getItem("userEmail") && (
+            {currentUserEmail && (
               <div className="article-actions">
                 <button
                   className="button-secondary"

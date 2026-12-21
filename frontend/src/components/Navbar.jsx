@@ -1,15 +1,32 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, Link, NavLink } from "react-router-dom";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
-import Register from "../pages/Register";
 import CreatePost from "../pages/CreatePost";
 import ArticleDetails from "../pages/ArticleDetails";
-import { logout } from "../api/auth";
+import { getCurrentUser, logout } from "../api/auth";
 
 function Navbar() {
+  const [userEmail, setUserEmail] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+
+    getCurrentUser()
+      .then((user) => {
+        if (active) setUserEmail(user?.email ?? null);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleLogout = async () => {
     try {
       await logout();
+      setUserEmail(null);
       window.location.assign("/");
     } catch {
       window.alert(
@@ -29,7 +46,7 @@ function Navbar() {
             <NavLink className="nav-link" to="/">
               Writing
             </NavLink>
-            {sessionStorage.accessToken != null ? (
+            {userEmail != null ? (
               <>
                 <button className="nav-logout" onClick={handleLogout}>
                   Log out
@@ -50,7 +67,6 @@ function Navbar() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
         <Route path="/create-post" element={<CreatePost />} />
         <Route path="/article/:id" element={<ArticleDetails />} />
       </Routes>
