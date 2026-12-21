@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { addArticle } from "../api/article";
 import { getCurrentUser } from "../api/auth";
@@ -9,9 +9,39 @@ export default function CreatePost() {
   const [content, setContent] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // undefined = still checking, null = not signed in
+  const [currentUser, setCurrentUser] = useState(undefined);
   // const navigate = useNavigate();
 
-  if (sessionStorage == null) {
+  useEffect(() => {
+    let active = true;
+
+    getCurrentUser()
+      .then((user) => {
+        if (active) setCurrentUser(user);
+      })
+      .catch(() => {
+        if (active) setCurrentUser(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (currentUser === undefined) {
+    return (
+      <main className="page-container compose-page">
+        <section className="compose-wrap">
+          <div className="state-panel" role="status">
+            Checking your sign-in…
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (currentUser == null) {
     return (
       <main className="page-container compose-page">
         <section className="compose-wrap">
@@ -32,7 +62,6 @@ export default function CreatePost() {
     event.preventDefault();
     setSubmitting(true);
     setMessage("");
-    const currentUser = await getCurrentUser().catch(() => null);
 
     const article = {
       title: title.trim(),
