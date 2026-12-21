@@ -96,7 +96,7 @@ export default function ArticleDetails() {
     return (
       <main className="page-container article-page">
         <div className="state-panel" role="status">
-          Opening this post…
+          Loading post…
         </div>
       </main>
     );
@@ -135,7 +135,6 @@ export default function ArticleDetails() {
         ← All writing
       </Link>
       <article className="article-paper">
-        <p className="article-label">FROM THE NOTEBOOK</p>
         {currentError && (
           <p className="form-message form-message-error" role="alert">
             {currentError}

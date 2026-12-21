@@ -26,47 +26,15 @@ function Home() {
 
   return (
     <main className="page-container home-page">
-      <section className="hero" aria-labelledby="home-title">
-        <div className="hero-copy">
-          <p className="hero-kicker">Rukesh Shrestha · Personal blog</p>
-          <h1 className="hero-title" id="home-title">
-            A place for ideas to find their shape.
-          </h1>
-          <p className="hero-intro">
-            Thoughts on the things I'm learning, noticing, and can't stop
-            thinking about.
-          </p>
-          <a className="button button-light" href="#writing">
-            Read the latest <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <div className="hero-visual" aria-hidden="true">
-          <div className="note-shadow" />
-          <div className="note-paper">
-            <p className="note-date">FIELD NOTES / TODAY</p>
-            <h2 className="note-title">
-              Keep asking
-              <br />
-              better questions.
-            </h2>
-            <div className="note-rule" />
-            <p className="note-copy">
-              Thoughts gathered along the way, shared as they take shape.
-            </p>
-            <div className="note-scribble" />
-          </div>
-        </div>
-      </section>
-
       <section
         className="writing-section"
         id="writing"
         aria-labelledby="writing-title"
       >
         <div className="section-heading">
-          <h2 className="section-title" id="writing-title">
+          <h1 className="section-title" id="writing-title">
             Latest writing
-          </h2>
+          </h1>
           {!loading && !error && (
             <p className="section-count">
               {posts.length} {posts.length === 1 ? "post" : "posts"}
@@ -75,7 +43,7 @@ function Home() {
         </div>
         {loading ? (
           <div className="state-panel" role="status">
-            Gathering the latest posts…
+            Loading posts…
           </div>
         ) : error ? (
           <div className="state-panel state-error" role="alert">
@@ -96,9 +64,7 @@ function Home() {
           </div>
         ) : (
           <div className="state-panel">
-            <strong>The page is still open.</strong>
-            There aren’t any posts here yet. Start with a thought you want to
-            keep.
+            <strong>No posts yet.</strong>
             <div className="state-link-row">
               <Link className="inline-link" to="/create-post">
                 Write the first post

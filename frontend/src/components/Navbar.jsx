@@ -22,14 +22,8 @@ function Navbar() {
     <BrowserRouter>
       <header className="site-header">
         <nav className="nav-inner" aria-label="Main navigation">
-          <Link className="brand" to="/" aria-label="Rukesh's notebook home">
-            <span className="brand-mark" aria-hidden="true">
-              R
-            </span>
-            <span className="brand-copy">
-              <span className="brand-name">Rukesh Shrestha</span>
-              <span className="brand-caption">Thoughts</span>
-            </span>
+          <Link className="brand" to="/" aria-label="Home">
+            Rukesh Shrestha
           </Link>
           <div className="nav-links">
             <NavLink className="nav-link" to="/">
@@ -40,15 +34,15 @@ function Navbar() {
                 <button className="nav-logout" onClick={handleLogout}>
                   Log out
                 </button>
+                <Link className="nav-action" to="/create-post">
+                  Write a post
+                </Link>
               </>
             ) : (
               <NavLink className="nav-link" to="/login">
                 Sign in
               </NavLink>
             )}
-            <Link className="nav-action" to="/create-post">
-              Write a post
-            </Link>
           </div>
         </nav>
       </header>
@@ -61,8 +55,7 @@ function Navbar() {
         <Route path="/article/:id" element={<ArticleDetails />} />
       </Routes>
       <footer className="site-footer">
-        <span>Rukesh Shrestha · Personal writing</span>
-        <span>Made for curious minds</span>
+        <span>Rukesh Shrestha</span>
       </footer>
     </BrowserRouter>
   );

@@ -26,17 +26,8 @@ function Register() {
   return (
     <main className="page-container auth-page">
       <section className="auth-card" aria-labelledby="register-title">
-        <aside className="auth-aside">
-          <span className="auth-aside-mark" aria-hidden="true">R</span>
-          <div>
-            <h1>Make room for your next idea.</h1>
-            <p>Create an account to share the stories you want to keep.</p>
-          </div>
-          <span className="auth-aside-footer">RUKESH SHRESTHA / BLOG</span>
-        </aside>
         <div className="auth-form-wrap">
           <h2 className="form-heading" id="register-title">Create an account</h2>
-          <p className="form-subheading">Choose a email and password to get started.</p>
           <form className="form-stack" onSubmit={handleSubmit}>
             <label className="form-field" htmlFor="email">
               email

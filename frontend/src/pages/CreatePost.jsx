@@ -16,7 +16,6 @@ export default function CreatePost() {
         <section className="compose-wrap">
           <div className="state-panel">
             <strong>Sign in before you write.</strong>
-            Your account keeps your posts connected to you.
             <div className="state-link-row">
               <Link className="button" to="/login">
                 Sign in
@@ -62,14 +61,10 @@ export default function CreatePost() {
           <Link className="back-link" to="/">
             ← Back to writing
           </Link>
-          <span>NEW ENTRY</span>
         </div>
         <h1 className="compose-heading" id="compose-title">
-          Put it into words.
+          New post
         </h1>
-        <p className="compose-intro">
-          A good post starts with a thought worth following.
-        </p>
         <div className="compose-card">
           <form onSubmit={handleSubmit}>
             <div className="form-stack">
@@ -80,7 +75,6 @@ export default function CreatePost() {
                   type="text"
                   id="title"
                   name="title"
-                  placeholder="Give this thought a name"
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   maxLength={255}
@@ -93,7 +87,6 @@ export default function CreatePost() {
                   className="form-control"
                   id="content"
                   name="content"
-                  placeholder="Start wherever the idea begins…"
                   rows={12}
                   value={content}
                   onChange={(event) => setContent(event.target.value)}
