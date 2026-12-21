@@ -27,7 +27,7 @@ namespace backend.Controllers
             return Ok(articles);
         }
 
-        [Authorize(AuthenticationSchemes = "Identity.Application")]
+        [Authorize(AuthenticationSchemes = "Identity.Application,Identity.Bearer")]
         [HttpPost]
         public async Task<IActionResult> PostArticle(Article article)
         {
@@ -43,7 +43,7 @@ namespace backend.Controllers
 
         }
 
-        [Authorize(AuthenticationSchemes = "Identity.Application")]
+        [Authorize(AuthenticationSchemes = "Identity.Application,Identity.Bearer")]
         [HttpPut("{id}")]
         public async Task<IActionResult> PutAsync(int id, Article NewArticle)
         {
@@ -55,7 +55,7 @@ namespace backend.Controllers
             return NoContent();
         }
 
-        [Authorize(AuthenticationSchemes = "Identity.Application")]
+        [Authorize(AuthenticationSchemes = "Identity.Application,Identity.Bearer")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteAsync(int id)
         {
